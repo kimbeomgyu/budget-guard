@@ -16,7 +16,13 @@ export type Price = {
 
 // 인트로가·프로모가는 정식가(인상 후 가격)로 계상한다 — 캡 도구라 과대계상이 안전.
 export const PRICES: Record<string, Price> = {
-  // OpenAI — GPT-6 / 5.6 / 5.5 / 5.4 (2026-11-25 공식 가격표). 입력 272K 초과 시 longContext 요율.
+  // OpenAI — GPT-6 / 5.6 / 5.5 / 5.4 (2026-12-31 공식 가격표). 입력 272K 초과 시 longContext 요율.
+  'gpt-6.3-astra': {
+    in: 0.008,
+    out: 0.04,
+    cachedIn: 0.0004,
+    longContext: { above: 272_000, in: 0.016, out: 0.06, cachedIn: 0.0008 },
+  },
   'gpt-6.2-astra': {
     in: 0.008,
     out: 0.04,
@@ -59,7 +65,7 @@ export const PRICES: Record<string, Price> = {
     cachedIn: 0.00001,
     longContext: { above: 272_000, in: 0.0002, out: 0.00075, cachedIn: 0.00002 },
   },
-  // gpt-5.6-sol은 2026-11-30까지 프로모가($4/$20) — 정식가($5/$30)로 계상. 'gpt-5.6'은 sol 별칭.
+  // 'gpt-5.6'은 sol 별칭.
   'gpt-5.6': {
     in: 0.005,
     out: 0.03,
@@ -126,12 +132,14 @@ export const PRICES: Record<string, Price> = {
   'claude-mythos-5-1': { in: 0.01, out: 0.05, cachedIn: 0.00025 },
   'claude-fable-5': { in: 0.01, out: 0.05, cachedIn: 0.001 },
   'claude-mythos-5': { in: 0.01, out: 0.05, cachedIn: 0.001 },
+  'claude-opus-5-6': { in: 0.004, out: 0.02, cachedIn: 0.0002 },
   'claude-opus-5-5': { in: 0.004, out: 0.02, cachedIn: 0.0002 },
   'claude-opus-5': { in: 0.005, out: 0.025, cachedIn: 0.0005 },
   'claude-opus-4-8': { in: 0.005, out: 0.025, cachedIn: 0.0005 },
   'claude-opus-4-7': { in: 0.005, out: 0.025, cachedIn: 0.0005 },
   'claude-opus-4-6': { in: 0.005, out: 0.025, cachedIn: 0.0005 },
   'claude-opus-4-5': { in: 0.005, out: 0.025, cachedIn: 0.0005, retiresOn: '2027-01-22' },
+  'claude-sonnet-5-6': { in: 0.002, out: 0.01, cachedIn: 0.0001 },
   'claude-sonnet-5-5': { in: 0.002, out: 0.01, cachedIn: 0.0001 },
   // Sonnet 5 인트로가($2/$10)가 2026-09-01부터 정식가로 확정됨
   'claude-sonnet-5': { in: 0.002, out: 0.01, cachedIn: 0.0002 },
@@ -148,10 +156,17 @@ export const PRICES: Record<string, Price> = {
   // 구 'claude-opus-4'는 무효 ID였음(별칭은 -0)
   'claude-opus-4-0': { in: 0.015, out: 0.075, cachedIn: 0.0015, retiresOn: '2026-06-15' },
   // Google Gemini — thoughtsTokenCount는 candidatesTokenCount 밖 (출력 요율 가산 필요). 텍스트 요율 기준.
-  // gemini-4-carbon/argon은 2026-12-01, 3.8/3.6-flash는 2027-01-01 인상 예정 — 인상가로 계상.
+  // 3.8/3.6-flash는 2027-01-01 인상 — 인상가로 계상. 4-argon은 종료 뒤 4-carbon 요율(같은 값)로 청구된다.
   'gemini-4-carbon': { in: 0.004, out: 0.02, cachedIn: 0.0002, reasoningInOutput: false },
-  'gemini-4-argon': { in: 0.004, out: 0.02, cachedIn: 0.0002, reasoningInOutput: false },
+  'gemini-4-argon': {
+    in: 0.004,
+    out: 0.02,
+    cachedIn: 0.0002,
+    reasoningInOutput: false,
+    retiresOn: '2026-12-15',
+  },
   'gemini-4-neon': { in: 0.003, out: 0.015, cachedIn: 0.00015, reasoningInOutput: false },
+  'gemini-helium': { in: 0.0015, out: 0.0075, cachedIn: 0.000075, reasoningInOutput: false },
   'gemini-4-hydrogen': { in: 0.0015, out: 0.0075, cachedIn: 0.000075, reasoningInOutput: false },
   'gemini-3.8-flash': { in: 0.0015, out: 0.0075, cachedIn: 0.00015, reasoningInOutput: false },
   'gemini-3.6-flash': { in: 0.0015, out: 0.0075, cachedIn: 0.00015, reasoningInOutput: false },

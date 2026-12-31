@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Price rows for models that used to throw `UnknownModelError`:
+  `claude-opus-5-6`, `claude-sonnet-5-6`, `gpt-6.3-astra` and `gemini-helium`.
+- `retiresOn` for `gemini-4-argon` (2026-12-15). Google now serves requests to
+  it with `gemini-4-carbon`, at the same rates the row already used.
+
+### Changed
+
+- Dev dependencies (no effect on installs): Biome 2.6.9, vitest 5.1.2,
+  `@langchain/core` 1.5.1, redis 6.4.0 and `@types/node` 26.6.11.
+
 ## [0.7.5] - 2026-11-25
 
 ### Fixed
