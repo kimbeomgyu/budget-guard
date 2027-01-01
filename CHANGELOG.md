@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.6] - 2027-01-01
+
 ### Added
 
 - Price rows for models that used to throw `UnknownModelError`:
@@ -15,8 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dev dependencies (no effect on installs): Biome 2.6.9, vitest 5.1.2,
-  `@langchain/core` 1.5.1, redis 6.4.0 and `@types/node` 26.6.11.
+- Dev dependencies (no effect on installs): Biome 2.6.12, vitest 5.1.2,
+  `@langchain/core` 1.5.7, redis 6.4.0 and `@types/node` 26.6.12, plus the
+  CodeQL, setup-node and gh-release action bumps.
 
 ## [0.7.5] - 2026-11-25
 
@@ -422,7 +425,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `BudgetExceededError`), per-feature cost attribution (`spendReport`), and
   auto-detection of OpenAI / Anthropic usage shapes.
 
-[Unreleased]: https://github.com/kimbeomgyu/budget-guard/compare/v0.7.5...HEAD
+[Unreleased]: https://github.com/kimbeomgyu/budget-guard/compare/v0.7.6...HEAD
+[0.7.6]: https://github.com/kimbeomgyu/budget-guard/compare/v0.7.5...v0.7.6
 [0.7.5]: https://github.com/kimbeomgyu/budget-guard/compare/v0.7.4...v0.7.5
 [0.7.4]: https://github.com/kimbeomgyu/budget-guard/compare/v0.7.3...v0.7.4
 [0.7.3]: https://github.com/kimbeomgyu/budget-guard/compare/v0.7.2...v0.7.3
